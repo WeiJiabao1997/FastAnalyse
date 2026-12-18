@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FastAnalyse · ROS Bag 曲线分析</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo"></span>
+      <span class="title">FastAnalyse</span>
+      <span class="sub">ROS Bag 速度曲线分析</span>
+    </div>
+    <div class="file-info" id="fileInfo">未加载文件</div>
+  </header>
+
+  <section class="panel">
+    <div class="row row-main">
+      <div class="drop" id="dropZone">
+        <input type="file" id="fileInput" accept=".bag,application/octet-stream" hidden>
+        <button class="btn primary" id="pickBtn">选择 ROS bag 文件</button>
+        <span class="hint">或将 .bag 文件拖拽到此处</span>
+      </div>
+      <div class="url-row">
+        <input id="urlInput" type="text" spellcheck="false" placeholder="或输入 bag 的 URL（本地服务路径，如 /xxx.bag）">
+        <button class="btn" id="urlBtn">从 URL 加载</button>
+      </div>
+    </div>
+    <div class="row row-selectors">
+      <label class="field">
+        <span>话题</span>
+        <select id="topicSelect"></select>
+      </label>
+      <label class="field">
+        <span>字段</span>
+        <select id="fieldSelect"></select>
+      </label>
+      <label class="check" id="auxToggle" style="display:none">
+        <input type="checkbox" id="auxCheckbox" checked>
+        <span>叠加期望速度（/msg_decision_path 最近点）</span>
+      </label>
+      <button class="btn ghost" id="resetViewBtn">重置视图</button>
+      <button class="btn ghost" id="exportBtn" disabled>导出 SVG</button>
+    </div>
+    <div class="status" id="status"></div>
+    <div class="progress" id="progressBar"><div class="progress-inner" id="progressInner"></div></div>
+  </section>
+
+  <section class="chart-card">
+    <div class="chart-head">
+      <div class="chart-title-group">
+        <span id="chartTitle">速度 - 时间</span>
+        <span class="legend" id="legend"></span>
+      </div>
+      <span class="chart-hint">滚轮缩放 · 拖拽平移 · 双击还原</span>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="chart"></canvas>
+      <div class="tooltip" id="tooltip"></div>
+    </div>
+    <div class="gear-wrap" id="gearWrap">
+      <canvas id="gearBar"></canvas>
+    </div>
+  </section>
+
+  <section class="stats" id="stats"></section>
+</div>
+
+<script src="js/rosbag.js"></script>
+<script src="js/chart.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
